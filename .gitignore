@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files — 只保留示例文件，真实配置绝不入库
+.env*
+!.env.example
+
+# local databases (SQLite 中可能存有 API Key / 额度数据)
+/data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# logs
+*.log
+npm-debug.log*
+
+# local workspace / misc
+.workbuddy/
+.DS_Store

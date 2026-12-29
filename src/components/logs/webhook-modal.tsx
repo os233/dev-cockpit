@@ -103,7 +103,7 @@ interface WebhookModalProps {
 
 export function WebhookModal({ open, onClose }: WebhookModalProps) {
   const { toast } = useToast();
-  const [origin, setOrigin] = useState("http://localhost:3000");
+  const [origin, setOrigin] = useState("http://127.0.0.1:3000");
   const [tab, setTab] = useState<SampleTab>("curl");
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<number | null>(null);

@@ -38,7 +38,7 @@ npm install
 npm run dev
 ```
 
-打开 <http://localhost:3000>。
+打开 <http://127.0.0.1:3000>。
 
 生产模式：
 
@@ -53,7 +53,7 @@ npm start
 npm run typecheck   # tsc --noEmit
 ```
 
-首次启动会自动创建 `data/dev-cockpit.db`，建好三张表并写入演示数据：
+首次启动会自动创建 `data/dev-cockpit.db`，建好三张表并写入演示数据（所有日志、余额、预算和历史状态均为虚构示例，不代表真实账户，也没有连接任何 API 供应商的账户）：
 
 - **2 个监控服务**：`Local Ops API`（`http://127.0.0.1:3000/api/health`，GET）与 `Example.com Edge`（`https://example.com`，HEAD）
 - **3 条任务日志**：`nightly-db-backup`（成功）、`sync-github-stars`（成功）、`cleanup-tmp-cache`（失败，位于 24 小时内）
@@ -66,7 +66,7 @@ npm run typecheck   # tsc --noEmit
 ## 测试 Webhook（Git Bash / macOS / Linux）
 
 ```bash
-curl -sS -X POST http://localhost:3000/api/logs \
+curl -sS -X POST http://127.0.0.1:3000/api/logs \
   -H 'Content-Type: application/json' \
   -d '{"job_name":"smoke-test","status":"success","duration_ms":421,"output_summary":"hello from curl"}'
 ```
@@ -238,12 +238,16 @@ CREATE TABLE api_accounts (
   - 日志：展开完整输出、复制输出、状态筛选、大小写不敏感搜索、空结果清除筛选、接入示例三个 Tab 与复制、外部 POST 后 5 秒轮询到新日志并弹 Toast
   - 服务：必填校验、新增后自动首次测速、单条重测、编辑后自动重测、全部检测、删除确认
   - API：图表 Tooltip、快速更新余额（18.42 → 25.00 → 18.42 预警状态往返）、新增 CNY 账户、编辑后恢复健康、删除
-- 监听范围确认：仅 `127.0.0.1:3000`（`netstat` 验证，无 `0.0.0.0` / `::` 监听）；`http://localhost:3000` 可正常访问
+- 监听范围确认：仅 `127.0.0.1:3000`（`netstat` 验证，无 `0.0.0.0` / `::` 监听）；`http://127.0.0.1:3000` 可正常访问
 
 ## 设计备注
 
-- **只监听本机**：这是本地运维工具，`/api/logs` 与其余接口均无鉴权，设计前提是仅回环可访问。不要把启动参数改成 `0.0.0.0` 后暴露到公网或局域网。
+- **只监听本机**：这是本地运维工具，`/api/logs` 与其余接口均无鉴权，设计前提是仅回环可访问。公开源码不会公开本地 SQLite 数据和日志；不要提交真实数据库、环境变量或包含敏感信息的日志。服务探活会由服务端向配置的 URL 发起请求，因此也不能将无鉴权接口暴露给不可信客户端。不要把启动参数改成 `0.0.0.0` 后暴露到公网或局域网。
 - **币种不换算**：柱状图同时展示 USD 与 CNY 账户时，按各自币种原值绘制并提示，不做汇率折算，避免引入虚假的精确感。
 - **延迟配色**：服务卡片延迟 `< 400ms` 绿色、`400–1200ms` 黄色、`> 1200ms` 或离线且有响应红色；网络错误 / 超时显示 `—`。
 - **轮询周期**：总览 15 秒、服务页 20 秒、日志页 5 秒、API 台账 20 秒；后端探活由 `node-cron` 每分钟执行，前端轮询与后端探活解耦。
 - **费用**：0 外部依赖服务、0 字体外网请求、0 遥测；唯一的外部网络请求是针对你配置的监控 URL 的探活。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。

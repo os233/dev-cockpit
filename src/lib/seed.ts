@@ -88,7 +88,7 @@ export function seedDatabase(db: Database.Database): void {
     // ── 3 个常见 API 账户：OpenAI 处于低余额预警状态 ──
     insertAccount.run({
       provider: "OpenAI",
-      name: "生产环境 Key",
+      name: "示例 · OpenAI",
       remaining_balance: 18.42,
       monthly_budget: 100,
       currency: "USD",
@@ -97,7 +97,7 @@ export function seedDatabase(db: Database.Database): void {
     });
     insertAccount.run({
       provider: "Anthropic",
-      name: "Claude Code 额度",
+      name: "示例 · Claude Code",
       remaining_balance: 64.8,
       monthly_budget: 120,
       currency: "USD",
@@ -106,7 +106,7 @@ export function seedDatabase(db: Database.Database): void {
     });
     insertAccount.run({
       provider: "DeepSeek",
-      name: "DeepSeek 主账号",
+      name: "示例 · DeepSeek",
       remaining_balance: 86.5,
       monthly_budget: 200,
       currency: "CNY",
